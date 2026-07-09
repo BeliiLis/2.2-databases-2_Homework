@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Список учеников</title>
+</head>
+<body>
+    <h1>Список учеников</h1>
+    <ul>
+        {% for student in students %}
+            <li>
+                <strong>{{ student.name }}</strong>
+                <p>Учителя:</p>
+                <ul>
+                    {% for teacher in student.teachers.all %}
+                        <li>{{ teacher.name }} ({{ teacher.subject }})</li>
+                    {% empty %}
+                        <li>Нет учителей</li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% empty %}
+            <li>Нет учеников</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
